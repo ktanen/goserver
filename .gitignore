@@ -1,2 +1,9 @@
+# Binaries
 goserver
 *.exe
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/
+bin/

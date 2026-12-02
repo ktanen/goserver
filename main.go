@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"time"
+	"runtime"
 )
 
 func main() {
@@ -31,12 +32,13 @@ func main() {
 func handlePage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html")
 	w.WriteHeader(200)
-	const page = `<html>
+	page := fmt.Sprintf(`<html>
 <head></head>
 <body>
 	<p> Hello from Docker! I'm a Go server. </p>
+	<small>Built with %s</small>
 </body>
 </html>
-`
+`, runtime.Version())
 	w.Write([]byte(page))
 }

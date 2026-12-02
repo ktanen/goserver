@@ -1,7 +1,11 @@
+FROM golang:latest AS builder
+COPY go.mod main.go /src/
+RUN cd /src && go build -o goserver .
+
+
 FROM debian:stable-slim
 
-# COPY source destination'
-COPY goserver /bin/goserver
+COPY --from=builder /src/goserver /bin/goserver
 
 ENV PORT=8991
 
